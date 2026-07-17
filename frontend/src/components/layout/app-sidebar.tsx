@@ -1,16 +1,17 @@
-import { useState } from "react";
+import React from "react";
 import {
-  ChevronDown,
   EllipsisVertical,
-  Home,
-  Settings,
-  Users,
   LayoutDashboard,
   Image,
   Orbit,
   Satellite,
-
+  MirrorRound,
+  BookMarked,
+  Star,
+  Rocket,
+  BadgeAlert
 } from "lucide-react";
+
 import {
   Sidebar,
   SidebarHeader,
@@ -22,115 +23,111 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarSeparator,
-  SidebarTrigger,
 } from "@/components/ui/sidebar";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu"
 
-const mainItems = [
-  { label: "Dashboard", icon: <Home className="size-4" /> },
-  { label: "Users", icon: <Users className="size-4" /> },
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+
+
+const exploreItems = [
+  { label: "Dashboard", icon: LayoutDashboard },
+  { label: "APOD Archive", icon: Image },
+  { label: "Mars Rover", icon: Orbit },
+  { label: "ISS Tracker", icon: Satellite },
+  { label: "EPIC Earth", icon: MirrorRound },
 ];
 
-const settingsItems = [
-  { label: "Profile", href: "#profile" },
-  { label: "Account", href: "#account" },
-  { label: "Security", href: "#security" },
+const mySpaceItems = [
+  { label: "Observations", icon: BookMarked },
+  { label: "Favorites", icon: Star },
+  { label: "Launch Watch", icon: Rocket },
+  { label: "NEO Alerts", icon: BadgeAlert },
 ];
 
 export function AppSidebar() {
-  const [isSettingsOpen, setIsSettingsOpen] = useState(true);
-
   return (
-    <Sidebar className="w-52">
+    <Sidebar collapsible="none" className="w-58 h-screen bg-sidebar-default border-r">
+      {/* Header */}
       <SidebarHeader className="m-0 p-0 w-full border-b space-y-0 flex gap-0">
         <h2 className="text-left text-lg pl-3 pt-3 pb-0 mb-5 font-bold m-0">
           NEBULA
         </h2>
-        <span className="text-left text-xs m-0 font-medium pl-3 pb-2">
+        <span className="text-left text-[12px]  m-0 font-medium pl-3 pb-2">
           NASA Explorer and Space Journal
         </span>
         <SidebarSeparator className=" m-0 p-0 w-full" />
       </SidebarHeader>
+
+      {/* Content */}
       <SidebarContent>
+        {/* Explore Section */}
         <SidebarGroup>
           <SidebarGroupLabel>EXPLORE</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <LayoutDashboard className="size-4" />
-                  <span>Dashboard</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>
-                  <Image className="size-1" />
-                  <span>APOD Archive</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>Mars Rover</SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>ISS Tracker</SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>EPIC Earth</SidebarMenuButton>
-              </SidebarMenuItem>
+              {exploreItems.map(({ label, icon: Icon }) => (
+                <SidebarMenuItem key={label}>
+                  <SidebarMenuButton>
+                    <Icon className="size-4" />
+                    <span>{label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {/* My Space Section */}
         <SidebarGroup>
           <SidebarGroupLabel>MY SPACE</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton>USER 1</SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>User 2</SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>User 3</SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton>User 4</SidebarMenuButton>
-              </SidebarMenuItem>
+              {mySpaceItems.map(({ label, icon: Icon }) => (
+                <SidebarMenuItem key={label}>
+                  <SidebarMenuButton>
+                    <Icon className="size-4" />
+                    <span>{label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
+
       <SidebarSeparator className=" m-0 p-0 w-full" />
-      <SidebarFooter className="p-2">
+
+      {/* Footer */}
+      <SidebarFooter>
         <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              size="lg"
-              className="w-full gap-3 rounded-lg hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-            >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-default text-sidebar-primary-foreground">
-                <Users className="size-4" />
-              </div>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold text-sidebar-foreground">
-                  Username
-                </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  Administrator
-                </span>
-              </div>
-              <EllipsisVertical className="ml-auto size-4 shrink-0 text-muted-foreground/70" />
-            </SidebarMenuButton>
+          <SidebarMenuItem className="w-full m-0">
+            <DropdownMenu>
+              <DropdownMenuTrigger className="gap-4 w-full">
+                <SidebarMenuButton className="flex items-center gap-4 px-2 py-6">
+                <Avatar>
+                  <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
+                  <AvatarFallback>CN</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col text-left">
+                  <span>John Rey</span>
+                  <span className="text-xs text-muted-foreground">
+                    Explorer Tier
+                  </span>
+                </div>
+                <EllipsisVertical className="size-4 ml-auto" />
+              </SidebarMenuButton>
+              </DropdownMenuTrigger>
+            </DropdownMenu>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
